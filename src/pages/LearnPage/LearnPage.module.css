@@ -6,11 +6,13 @@
 
 .commandHeader {
   animation: slideUp 0.4s ease-out;
+  padding-bottom: var(--space-md);
+  border-bottom: 2px solid var(--color-primary-subtle);
 }
 
 .commandName {
   font-size: 1.75rem;
-  color: var(--color-primary-light);
+  color: var(--color-primary);
 }
 
 .commandDescription {
@@ -27,7 +29,7 @@
 
 .placeholder {
   background-color: var(--color-surface);
-  border: 1px dashed var(--color-border);
+  border: 1px dashed var(--color-primary-light);
   border-radius: var(--radius-lg);
   padding: var(--space-2xl);
   text-align: center;

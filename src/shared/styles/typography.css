@@ -78,11 +78,11 @@ strong {
 code {
   font-family: var(--font-primary);
   font-size: 0.85em;
-  background-color: var(--color-surface);
-  color: var(--color-primary-light);
+  background-color: var(--color-primary-subtle);
+  color: var(--color-primary);
   padding: 2px 6px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(230, 100, 20, 0.15);
 }
 
 pre code {

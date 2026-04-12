@@ -18,15 +18,15 @@
 }
 
 .item:hover {
-  background-color: rgba(5, 47, 53, 0.7);
-  color: var(--color-text-primary);
+  background-color: var(--color-primary-subtle);
+  color: var(--color-primary);
 }
 
 .active {
   border-left-color: var(--color-primary);
-  background-color: var(--color-surface);
-  color: var(--color-text-primary);
-  font-weight: 500;
+  background-color: var(--color-primary-subtle);
+  color: var(--color-primary);
+  font-weight: 600;
 }
 
 .name {

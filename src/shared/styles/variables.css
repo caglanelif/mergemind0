@@ -1,38 +1,42 @@
 /* ============================================
    mergeMind - CSS Custom Properties (Design Tokens)
+   Light Theme + Turuncu Vurgulu
    ============================================ */
 
 :root {
   /* --------------- Renkler - Ana Palet --------------- */
   --color-primary: #E66414;
   --color-primary-light: #FF924D;
-  --color-secondary: #9AD3DA;
+  --color-primary-dark: #C4520E;
+  --color-primary-subtle: #FFF3EB;
+  --color-secondary: #5A8A90;
   --color-accent: #00A8A8;
-  --color-dark: #03444A;
+  --color-dark: #1A2B2E;
 
-  /* --------------- Renkler - Turetilmis Tonlar --------------- */
-  --color-darker: #021E22;
-  --color-surface: #052F35;
-  --color-surface-light: #073E46;
-  --color-border: #0A5A63;
-  --color-border-light: #0D6E79;
+  /* --------------- Renkler - Acik Tema Yuzeyler --------------- */
+  --color-darker: #FFFFFF;
+  --color-surface: #F5F7F8;
+  --color-surface-light: #EEF1F3;
+  --color-border: #DDE3E6;
+  --color-border-light: #C8D1D5;
 
   /* --------------- Metin Renkleri --------------- */
-  --color-text-primary: #F0F7F8;
-  --color-text-secondary: #9AD3DA;
-  --color-text-muted: #5A8A90;
-  --color-text-inverse: #021E22;
+  --color-text-primary: #1A2B2E;
+  --color-text-secondary: #4A6670;
+  --color-text-muted: #8A9EA6;
+  --color-text-inverse: #FFFFFF;
+  --color-text-on-primary: #FFFFFF;
 
   /* --------------- Durum Renkleri --------------- */
   --color-success: #00A8A8;
   --color-warning: #FF924D;
   --color-error: #E66414;
-  --color-info: #9AD3DA;
+  --color-info: #5A8A90;
 
   /* --------------- Git Dosya Durum Renkleri --------------- */
   --color-modified: #FF924D;
   --color-staged: #00A8A8;
-  --color-untracked: #9AD3DA;
+  --color-untracked: #5A8A90;
   --color-deleted: #E66414;
   --color-conflict: #E66414;
   --color-committed: #00A8A8;
@@ -57,12 +61,13 @@
   --radius-2xl: 24px;
   --radius-full: 9999px;
 
-  /* --------------- Shadows --------------- */
-  --shadow-sm: 0 1px 2px rgba(2, 30, 34, 0.3);
-  --shadow-md: 0 4px 8px rgba(2, 30, 34, 0.4);
-  --shadow-lg: 0 8px 24px rgba(2, 30, 34, 0.5);
-  --shadow-xl: 0 16px 48px rgba(2, 30, 34, 0.6);
-  --shadow-inset: inset 0 1px 3px rgba(2, 30, 34, 0.4);
+  /* --------------- Shadows (Acik tema icin yumusak golge) --------------- */
+  --shadow-sm: 0 1px 3px rgba(26, 43, 46, 0.06);
+  --shadow-md: 0 4px 12px rgba(26, 43, 46, 0.08);
+  --shadow-lg: 0 8px 24px rgba(26, 43, 46, 0.1);
+  --shadow-xl: 0 16px 48px rgba(26, 43, 46, 0.12);
+  --shadow-inset: inset 0 1px 3px rgba(26, 43, 46, 0.06);
+  --shadow-orange: 0 4px 16px rgba(230, 100, 20, 0.2);
 
   /* --------------- Z-Index --------------- */
   --z-base: 1;

@@ -1,6 +1,6 @@
 .footer {
-  background-color: var(--color-darker);
-  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  border-top: 2px solid var(--color-primary-subtle);
   padding: var(--space-xl) var(--space-lg);
 }
 
@@ -15,7 +15,7 @@
 
 .tagline {
   font-size: 0.7rem;
-  color: var(--color-text-muted);
+  color: var(--color-primary);
   margin-top: var(--space-2xs);
   opacity: 0.7;
 }
