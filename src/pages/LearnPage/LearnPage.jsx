@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom'
+import { PlaygroundArea } from '@widgets/Playground'
 import styles from './LearnPage.module.css'
 
 /**
@@ -24,8 +25,7 @@ function LearnPage() {
       </section>
 
       <section className={styles.playgroundArea}>
-        {/* PlaygroundArea ASAMA 7'de eklenecek */}
-        <div className={styles.placeholder}>Playground Alani</div>
+        <PlaygroundArea activeCommand={activeCommand} />
       </section>
 
       <section className={styles.explanationArea}>

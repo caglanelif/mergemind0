@@ -1,11 +1,11 @@
 import styles from './MonitorFrame.module.css'
 
 /**
- * MonitorFrame - Tekrar kullanilabilir monitor cercevesi.
- * @param {string} title - Monitor basligi
+ * MonitorFrame - Fiziksel monitor görünümünde çerçeve.
+ * @param {string} title - Ekranda gösterilecek dijital başlık
  * @param {string} variant - local | remote | staging | stash
- * @param {React.ReactNode} children - Monitor icerigi
- * @param {string} className - Ek CSS sinifi
+ * @param {React.ReactNode} children - Ekran içeriği
+ * @param {string} className - Ek CSS sınıfı
  */
 function MonitorFrame({
   title,
@@ -23,18 +23,38 @@ function MonitorFrame({
   const displayTitle = title || variantLabels[variant] || 'Monitor'
 
   return (
-    <div className={`${styles.frame} ${styles[variant]} ${className}`}>
-      <div className={styles.header}>
-        <div className={styles.dots}>
-          <span className={styles.dotRed} />
-          <span className={styles.dotYellow} />
-          <span className={styles.dotGreen} />
+    <div className={`${styles.monitorWrapper} ${className}`}>
+      {/* Monitör Kasası */}
+      <div className={`${styles.monitorBezel} ${styles[variant]}`}>
+        
+        {/* Ekran (İçerik) */}
+        <div className={styles.screen}>
+          {/* İsteğe bağlı ekran başlığı (Tarayıcı barı gibi) */}
+          <div className={styles.screenHeader}>
+            <span className={styles.title}>{displayTitle}</span>
+          </div>
+          
+          <div className={styles.content}>
+            {children}
+          </div>
+          
+          {/* Ekrana vuran diagonal parlama efekti */}
+          <div className={styles.glare}></div>
         </div>
-        <span className={styles.title}>{displayTitle}</span>
+
+        {/* Alt Çerçeve ve Düğmeler */}
+        <div className={styles.bottomBezel}>
+          <div className={styles.buttons}>
+            <span className={styles.buttonBlue}></span>
+            <span className={styles.buttonGray}></span>
+            <span className={styles.buttonGray}></span>
+          </div>
+        </div>
       </div>
-      <div className={styles.content}>
-        {children}
-      </div>
+
+      {/* Monitör Ayağı */}
+      <div className={styles.standNeck}></div>
+      <div className={styles.standBase}></div>
     </div>
   )
 }
