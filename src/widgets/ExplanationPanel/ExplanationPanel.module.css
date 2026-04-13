@@ -1,0 +1,194 @@
+/* ============================================
+   ExplanationPanel - Makale Tarzı Açıklama Paneli
+   ============================================ */
+
+.panel {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  background-color: var(--color-darker);
+}
+
+/* --------------- Başlık --------------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--color-surface);
+  border-bottom: 2px solid var(--color-primary-subtle);
+}
+
+.headerIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-subtle);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.title {
+  flex: 1;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.2px;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+/* --------------- İçerik --------------- */
+
+.content {
+  padding: var(--space-lg);
+}
+
+.paragraph {
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-md);
+  text-align: justify;
+}
+
+.paragraph:last-child {
+  margin-bottom: 0;
+}
+
+/* Inline Code */
+.inlineCode {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background-color: var(--color-primary-subtle);
+  color: var(--color-primary);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(230, 100, 20, 0.15);
+  white-space: nowrap;
+}
+
+/* --------------- İpuçları ve Uyarılar --------------- */
+
+.footer {
+  padding: 0 var(--space-lg) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.tipIcon,
+.warningIcon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* --- İpuçları --- */
+
+.tipsSection {
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: rgba(0, 168, 168, 0.05);
+  border: 1px solid rgba(0, 168, 168, 0.15);
+}
+
+.tipList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.tipItem {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  padding-left: var(--space-md);
+  position: relative;
+}
+
+.tipItem::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* --- Uyarılar --- */
+
+.warningsSection {
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: rgba(230, 100, 20, 0.04);
+  border: 1px solid rgba(230, 100, 20, 0.12);
+}
+
+.warningList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.warningItem {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  padding-left: var(--space-md);
+  position: relative;
+}
+
+.warningItem::before {
+  content: '!';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* --------------- Responsive --------------- */
+
+@media (max-width: 768px) {
+  .header {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .content {
+    padding: var(--space-md);
+  }
+
+  .footer {
+    padding: 0 var(--space-md) var(--space-md);
+  }
+
+  .paragraph {
+    font-size: 0.82rem;
+    text-align: left;
+  }
+}

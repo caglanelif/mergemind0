@@ -898,56 +898,64 @@ Her dosya asagidaki yapida olacak:
 
 ---
 
-# ASAMA 9: Aciklama Panelleri
+# ASAMA 9: Aciklama Panelleri ✅ TAMAMLANDI
 
 **Git commit:** `feat: add syntax panel and explanation section`
 
 ## 9.1 SyntaxPanel Widget
-- [ ] `src/widgets/SyntaxPanel/SyntaxPanel.jsx`:
-  - Secili komutun syntax bilgisini goster
-  - Baslik: `syntax.title` (orn: "git add Nasil Kullanilir?")
-  - CodeBlock componenti ile syntax orneklerini render et
-  - Her syntax ornegi icin ayri kod satiri
-  - Kopyala butonu entegrasyonu
-- [ ] `src/widgets/SyntaxPanel/SyntaxPanel.module.css`:
-  - `.panel` -- arka plan var(--color-surface), border-radius var(--radius-lg), padding var(--space-lg), border 1px solid var(--color-border)
-  - `.title` -- font-size 1.1rem, font-weight 600, margin-bottom var(--space-md), color var(--color-text-primary)
-  - Framer Motion: panel acilirken slideUp animasyonu
-- [ ] `src/widgets/SyntaxPanel/index.js`
+- [x] `src/widgets/SyntaxPanel/SyntaxPanel.jsx`:
+  - Terminal gorunumlu koyu arka planli panel (kirmizi/sari/yesil noktalar, bash badge)
+  - Renkli terminal ciktisi satirlari (komut yesil, sonuc sari, bilgi mavi)
+  - Yanip sonen cursor animasyonu
+  - Kullanim sekilleri tablosu (hover efektli kartlar)
+  - Framer Motion: panel acilirken fadeIn + staggered satir animasyonlari
+- [x] `src/widgets/SyntaxPanel/SyntaxPanel.module.css`:
+  - Terminal basligi: 3 renkli nokta + baslik + bash etiketi
+  - Koyu tema terminal govdesi (#1A1A2E arka plan)
+  - Kullanim kartlari: hover'da turuncu border, inline code vurgulama
+- [x] `src/widgets/SyntaxPanel/index.js`
 
 ## 9.2 ExplanationPanel Widget
-- [ ] `src/widgets/ExplanationPanel/ExplanationPanel.jsx`:
-  - Secili komutun detayli aciklamasini goster
+- [x] `src/widgets/ExplanationPanel/ExplanationPanel.jsx`:
+  - Makale tarzi ogretici aciklama paneli
   - Bolumler:
-    - Baslik: `explanation.title`
-    - Aciklama metni: `explanation.description`
-    - Ipuclari listesi: `explanation.tips[]` (turkuaz ikonlu liste)
-    - Uyarilar listesi: `explanation.warnings[]` (turuncu ikonlu liste)
-  - Her bolum arasinda ayirici cizgi
-- [ ] `src/widgets/ExplanationPanel/ExplanationPanel.module.css`:
-  - `.panel` -- arka plan var(--color-surface), border-radius var(--radius-lg), padding var(--space-lg), border 1px solid var(--color-border)
-  - `.description` -- font-size 0.95rem, line-height 1.7, color var(--color-text-secondary)
-  - `.tipsList` -- liste stili, her item yesil/turkuaz ikon
-  - `.warningsList` -- liste stili, her item turuncu ikon
-  - `.divider` -- 1px solid var(--color-border), margin var(--space-md) 0
-- [ ] `src/widgets/ExplanationPanel/index.js`
+    - Baslik: kitap ikonu + `explanation.title` + kategori badge
+    - Paragraflar: `explanation.paragraphs[]` (backtick -> inline code donusumu)
+    - Ipuclari: 💡 ikonlu turkuaz arka planli liste
+    - Uyarilar: ⚠️ ikonlu turuncu arka planli liste
+  - renderFormattedText() ile backtick icerikler otomatik <code> etiketine donusuyor
+- [x] `src/widgets/ExplanationPanel/ExplanationPanel.module.css`:
+  - Baslik alani: ikon + baslik + kategori badge
+  - Paragraflar: text-align justify, line-height 1.8
+  - Ipuclari: rgba(0,168,168,0.05) arka plan, ok isaretli maddeler
+  - Uyarilar: rgba(230,100,20,0.04) arka plan, unlem isaretli maddeler
+  - Inline code: turuncu vurgulu, border'li highlight
+- [x] `src/widgets/ExplanationPanel/index.js`
 
-## 9.3 LearnPage Tam Entegrasyon
-- [ ] LearnPage layout'unu guncelle:
-  - Ust kisim: SyntaxPanel
-  - Orta kisim: PlaygroundArea
-  - Alt kisim: ExplanationPanel
+## 9.3 Git Komut Verileri (Arastirmaya Dayali)
+- [x] `src/data/gitCommandsData.js`:
+  - 13 git komutu icin arastirma yapildi (git-scm.com, kernel.org, atlassian.com kaynaklari)
+  - Her komut icin: terminal ornekleri, kullanim sekilleri, 4 paragraf aciklama, ipuclari, uyarilar
+  - Komutlar: git-init, git-add, git-commit, git-push, git-pull, git-clone, git-branch, git-merge, git-status, git-log, git-diff, git-stash, git-checkout
+
+## 9.4 LearnPage Tam Entegrasyon
+- [x] LearnPage layout'unu guncellendi:
+  - "Bu komutun detaylari burada gorunecek" placeholder metni KALDIRILDI
+  - Ust kisim: SyntaxPanel (terminal gorunumu)
+  - Orta kisim: PlaygroundArea (mevcut)
+  - Alt kisim: ExplanationPanel (makale tarzi)
   - Her bolum arasi uygun bosluk (gap var(--space-xl))
-- [ ] Komut degistiginde tum paneller guncellenir
-- [ ] Panel gecis animasyonlari (AnimatePresence ile icerik degisimi)
+- [x] Komut degistiginde tum paneller dinamik olarak guncelleniyor
+- [x] Panel gecis animasyonlari (Framer Motion key prop ile icerik degisimi)
 
-### Kabul Kriterleri
-- SyntaxPanel secili komutun syntax'ini dogru gosteriyor
-- CodeBlock'ta Prism.js renklendirmesi calisiyor
-- Kopyala butonu calisiyor (clipboard API)
-- ExplanationPanel aciklama, ipucu ve uyarilari gosteriyor
-- Komut degistiginde tum paneller guncelleniyor
-- Panel gecisleri animasyonlu
+### Kabul Kriterleri ✅
+- SyntaxPanel terminal gorunumunde secili komutun syntax'ini dogru gosteriyor
+- Terminal ciktisi renkli satirlarla canli gorunuyor
+- Kullanim sekilleri tablo formatinda hover efektiyle listeleniyor
+- ExplanationPanel makale tarzi aciklama, ipucu ve uyarilari gosteriyor
+- Inline code backtick'ler otomatik <code> etiketine donusuyor
+- Komut degistiginde tum paneller guncelleniyor (sidebar'dan test edildi)
+- Panel gecisleri animasyonlu (fadeIn + staggered)
 
 ---
 

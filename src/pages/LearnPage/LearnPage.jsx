@@ -1,5 +1,8 @@
 import { useParams } from 'react-router-dom'
 import { PlaygroundArea } from '@widgets/Playground'
+import { SyntaxPanel } from '@widgets/SyntaxPanel'
+import { ExplanationPanel } from '@widgets/ExplanationPanel'
+import gitCommandsData from '../../data/gitCommandsData'
 import styles from './LearnPage.module.css'
 
 /**
@@ -9,19 +12,18 @@ import styles from './LearnPage.module.css'
 function LearnPage() {
   const { commandId } = useParams()
   const activeCommand = commandId || 'git-init'
+  const commandData = gitCommandsData[activeCommand] || null
 
   return (
     <div className={styles.page}>
       <div className={styles.commandHeader}>
-        <h2 className={styles.commandName}>{activeCommand}</h2>
-        <p className={styles.commandDescription}>
-          Bu komutun detaylari burada gorunecek.
-        </p>
+        <h2 className={styles.commandName}>
+          {commandData ? commandData.name : activeCommand}
+        </h2>
       </div>
 
       <section className={styles.syntaxArea}>
-        {/* SyntaxPanel ASAMA 9'da eklenecek */}
-        <div className={styles.placeholder}>Syntax Paneli</div>
+        <SyntaxPanel commandData={commandData} />
       </section>
 
       <section className={styles.playgroundArea}>
@@ -29,8 +31,7 @@ function LearnPage() {
       </section>
 
       <section className={styles.explanationArea}>
-        {/* ExplanationPanel ASAMA 9'da eklenecek */}
-        <div className={styles.placeholder}>Aciklama Paneli</div>
+        <ExplanationPanel commandData={commandData} />
       </section>
     </div>
   )
