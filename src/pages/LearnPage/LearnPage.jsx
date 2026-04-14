@@ -1,13 +1,14 @@
 import { useParams } from 'react-router-dom'
 import { PlaygroundArea } from '@widgets/Playground'
 import { SyntaxPanel } from '@widgets/SyntaxPanel'
+import { UsagePanel } from '@widgets/UsagePanel'
 import { ExplanationPanel } from '@widgets/ExplanationPanel'
 import gitCommandsData from '../../data/gitCommandsData'
 import styles from './LearnPage.module.css'
 
 /**
  * LearnPage - Ogrenme sayfasi ana container.
- * Playground, SyntaxPanel, ExplanationPanel burada birlesir.
+ * Siralama: Ornek Kullanim > Playground > Kullanim Sekilleri > Aciklama
  */
 function LearnPage() {
   const { commandId } = useParams()
@@ -28,6 +29,10 @@ function LearnPage() {
 
       <section className={styles.playgroundArea}>
         <PlaygroundArea activeCommand={activeCommand} />
+      </section>
+
+      <section className={styles.usageArea}>
+        <UsagePanel commandData={commandData} />
       </section>
 
       <section className={styles.explanationArea}>

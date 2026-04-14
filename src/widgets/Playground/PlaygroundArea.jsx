@@ -461,6 +461,100 @@ function PlaygroundArea({ activeCommand }) {
           arrowDir: "➔"
         };
 
+      case 'git-config':
+        return {
+          leftTitle: "Yapılandırma", leftVariant: "local",
+          leftContent: (
+            <AnimatePresence mode="popLayout">
+              {step === 0 
+                ? <EmptyState key="cfg-e" text="Kullanıcı bilgileri henüz ayarlanmadı." />
+                : (
+                  <>
+                    <MockFileItem key="cfg-1" layoutId="cfg-1" name="user.name = Elif" status="staged" />
+                    <MockFileItem key="cfg-2" layoutId="cfg-2" name="user.email = elif@mail.com" status="staged" />
+                  </>
+                )
+              }
+            </AnimatePresence>
+          ),
+          rightTitle: "Yapılandırma Dosyası", rightVariant: "local",
+          rightContent: (
+             step === 0 ? <EmptyState text="Ayarlar bekleniyor." /> : 
+             <MockTerminalOutput lines={[
+               {text: "[user]"},
+               {text: "  name = Elif", color: "#7EE787"},
+               {text: "  email = elif@mail.com", color: "#7EE787"},
+               {text: "[core]"},
+               {text: "  editor = code --wait"}
+             ]} />
+          ),
+          actionText: step === 0 ? "Yapılandır" : "Sıfırla",
+          arrowDir: "➔"
+        };
+
+      case 'git-reset':
+        return {
+          leftTitle: "Yerel Kayıtlar", leftVariant: "local",
+          leftContent: (
+            <AnimatePresence mode="popLayout">
+              {step === 0 && <MockCommitBadge key="rst-1" layoutId="rst-1" hash="d7e9c4f" msg="feat: navbar eklendi" />}
+              <MockCommitBadge key="rst-2" layoutId="rst-2" hash="a3f1b2c" msg="feat: sayfa yapısı" />
+            </AnimatePresence>
+          ),
+          rightTitle: "Çalışma Dizini", rightVariant: "local",
+          rightContent: (
+            <AnimatePresence mode="popLayout">
+              {step === 0
+                ? <EmptyState key="rst-e" text="Kayıt geri alınmadı." />
+                : <MockFileItem key="rst-f1" layoutId="rst-f1" name="src/components/Navbar.jsx" status="modified" />
+              }
+            </AnimatePresence>
+          ),
+          actionText: step === 0 ? "Geri Al" : "Sıfırla",
+          arrowDir: "⬅"
+        };
+
+      case 'git-rebase':
+        return {
+          leftTitle: "Dal: feature", leftVariant: "local",
+          leftContent: (
+            <AnimatePresence mode="popLayout">
+              <MockCommitBadge key="rb-1" layoutId="rb-1" hash="e5f6a7b" msg="feat: arama eklendi" />
+              {step === 0 && <MockCommitBadge key="rb-old" layoutId="rb-old" hash="c3d4e5f" msg="eski temel kayıt" />}
+            </AnimatePresence>
+          ),
+          rightTitle: "Hedef: main", rightVariant: "local",
+          rightContent: (
+            <AnimatePresence mode="popLayout">
+              <MockCommitBadge key="rb-m1" layoutId="rb-m1" hash="a1b2c3d" msg="son stabil kayıt" />
+              {step === 1 && <MockCommitBadge key="rb-1r" layoutId="rb-1-r" hash="e5f6a7b" msg="feat: arama eklendi" />}
+            </AnimatePresence>
+          ),
+          actionText: step === 0 ? "Temellendir" : "Geri Dön",
+          arrowDir: "➔"
+        };
+
+      case 'git-cherry-pick':
+        return {
+          leftTitle: "Kaynak Dal", leftVariant: "local",
+          leftContent: (
+            <AnimatePresence mode="popLayout">
+              <MockCommitBadge key="cp-1" layoutId="cp-1-L" hash="d7e9c4f" msg="feat: navbar eklendi" />
+              <MockCommitBadge key="cp-2" layoutId="cp-2-L" hash="b8x5p1a" msg="fix: typo düzeltme" />
+            </AnimatePresence>
+          ),
+          rightTitle: "Hedef Dal: main", rightVariant: "local",
+          rightContent: (
+            <AnimatePresence mode="popLayout">
+              {step === 1 && <MockCommitBadge key="cp-1r" layoutId="cp-1-R" hash="f1a2b3c" msg="feat: navbar eklendi" />}
+              <MockCommitBadge key="cp-3" layoutId="cp-3" hash="a1b2c3d" msg="son stabil kayıt" />
+              {step === 0 && <EmptyState key="cp-e" text="Seçilen kayıt henüz uygulanmadı." />}
+            </AnimatePresence>
+          ),
+          actionText: step === 0 ? "Uygula" : "Geri Al",
+          arrowDir: "➔"
+        };
+
       default:
         return {
           leftTitle: "Bulunamadı", leftVariant: "local",

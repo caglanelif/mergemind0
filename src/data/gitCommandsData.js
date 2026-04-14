@@ -35,6 +35,38 @@ const gitCommandsData = {
     },
   },
 
+  'git-config': {
+    id: 'git-config',
+    name: 'git config',
+    category: 'Başlatma',
+    syntax: {
+      title: 'git config',
+      usage: [
+        { command: 'git config --global user.name "<ad>"', description: 'Tüm depolar için kullanıcı adını ayarlar.' },
+        { command: 'git config --global user.email "<e-posta>"', description: 'Tüm depolar için e-posta adresini ayarlar.' },
+        { command: 'git config --list', description: 'Geçerli yapılandırma ayarlarını listeler.' },
+        { command: 'git config user.name', description: 'Belirli bir ayarın değerini gösterir.' },
+        { command: 'git config --global core.editor "code --wait"', description: 'Varsayılan metin düzenleyiciyi belirler.' },
+      ],
+      terminalExample: [],
+    },
+    explanation: {
+      title: 'git config Nedir?',
+      paragraphs: [
+        '`git config` komutu, Git\'in davranışını ve kullanıcı bilgilerini yapılandırır. Kayıtlarda görünecek ad ve e-posta adresi bu komutla belirlenir. `--global` seçeneği ayarı tüm depolar için geçerli kılar.',
+        '`--local` seçeneği yalnızca mevcut depoyu etkiler ve global ayarları geçersiz kılar. Yapılandırma dosyaları `~/.gitconfig` (global) ve `.git/config` (yerel) konumlarında saklanır.',
+      ],
+      tips: [
+        '`git config --list --show-origin` ile her ayarın hangi dosyadan geldiğini görün.',
+        'İlk kurulumda `user.name` ve `user.email` mutlaka ayarlanmalıdır.',
+      ],
+      warnings: [
+        'E-posta adresi kayıt geçmişinde herkese açık görünür. Gizlilik için GitHub noreply adresi kullanılabilir.',
+        '`--global` ile yapılan değişiklikler tüm projeleri etkiler.',
+      ],
+    },
+  },
+
   'git-add': {
     id: 'git-add',
     name: 'git add',
@@ -410,6 +442,101 @@ const gitCommandsData = {
       warnings: [
         '`git checkout -- <dosya>` ile geri alınan değişiklikler kurtarılamaz.',
         'Bağımsız HEAD modunda yapılan kayıtlar dala atanmazsa kaybolabilir.',
+      ],
+    },
+  },
+
+  'git-reset': {
+    id: 'git-reset',
+    name: 'git reset',
+    category: 'Geri Alma',
+    syntax: {
+      title: 'git reset',
+      usage: [
+        { command: 'git reset <dosya>', description: 'Dosyayı hazırlık alanından çıkarır, değişiklikler korunur.' },
+        { command: 'git reset --soft HEAD~1', description: 'Son kaydı geri alır, değişiklikler hazırlık alanında kalır.' },
+        { command: 'git reset --mixed HEAD~1', description: 'Son kaydı geri alır, değişiklikler çalışma dizininde kalır.' },
+        { command: 'git reset --hard HEAD~1', description: 'Son kaydı ve tüm değişiklikleri kalıcı olarak siler.' },
+        { command: 'git reset --hard origin/main', description: 'Yerel dalı uzak depoyla eşitler.' },
+      ],
+      terminalExample: [],
+    },
+    explanation: {
+      title: 'git reset Nedir?',
+      paragraphs: [
+        '`git reset` komutu, kayıtları geri almak ve hazırlık alanını temizlemek için kullanılır. `--soft` değişiklikleri hazırlık alanında tutar, `--mixed` çalışma dizininde bırakır, `--hard` ise tamamen siler.',
+        'Henüz paylaşılmamış yerel kayıtlarda güvenle kullanılabilir. Paylaşılmış kayıtlarda `git revert` tercih edilmelidir.',
+      ],
+      tips: [
+        '`git reflog` ile reset sonrası kaybolan kayıtları bulabilirsiniz.',
+        'Önce `--soft` veya `--mixed` ile deneyip sonucu kontrol edin.',
+      ],
+      warnings: [
+        '`--hard` seçeneği değişiklikleri geri dönüşümsüz siler.',
+        'Paylaşılmış dallarda kullanmak diğer geliştiricilerin çalışmasını bozar.',
+      ],
+    },
+  },
+
+  'git-rebase': {
+    id: 'git-rebase',
+    name: 'git rebase',
+    category: 'Dallanma',
+    syntax: {
+      title: 'git rebase',
+      usage: [
+        { command: 'git rebase main', description: 'Mevcut dalı main üzerine yeniden temellendirir.' },
+        { command: 'git rebase -i HEAD~3', description: 'Son 3 kaydı interaktif olarak düzenler.' },
+        { command: 'git rebase --continue', description: 'Çakışma çözümünden sonra devam eder.' },
+        { command: 'git rebase --abort', description: 'Temellendirmeyi iptal edip önceki duruma döner.' },
+        { command: 'git rebase --onto main A B', description: 'B dalını A yerine main üzerine taşır.' },
+      ],
+      terminalExample: [],
+    },
+    explanation: {
+      title: 'git rebase Nedir?',
+      paragraphs: [
+        '`git rebase` komutu, bir dalın kayıtlarını başka bir dalın ucuna taşıyarak doğrusal bir geçmiş oluşturur. `git merge` ile aynı sonucu verir ancak birleştirme kaydı oluşturmaz.',
+        'İnteraktif mod (`-i`) ile kayıtlar birleştirilebilir, sırası değiştirilebilir veya mesajları düzenlenebilir. Çakışma oluşursa dosyalar düzeltilip `--continue` ile devam edilir.',
+      ],
+      tips: [
+        'Temiz bir geçmiş için `git pull --rebase` tercih edilebilir.',
+        '`-i` ile gereksiz kayıtları birleştirerek geçmişi sadeleştirin.',
+      ],
+      warnings: [
+        'Paylaşılmış dallarda kullanmayın, kayıt kimlikleri değişir.',
+        'Çakışma çözümünde hata yaparsanız `--abort` ile geri dönün.',
+      ],
+    },
+  },
+
+  'git-cherry-pick': {
+    id: 'git-cherry-pick',
+    name: 'git cherry-pick',
+    category: 'Dallanma',
+    syntax: {
+      title: 'git cherry-pick',
+      usage: [
+        { command: 'git cherry-pick <kimlik>', description: 'Belirtilen kaydı mevcut dala uygular.' },
+        { command: 'git cherry-pick A..B', description: 'A ile B arasındaki kayıtları uygular.' },
+        { command: 'git cherry-pick --no-commit <kimlik>', description: 'Kaydı uygular ama otomatik kayıt oluşturmaz.' },
+        { command: 'git cherry-pick --abort', description: 'İşlemi iptal edip önceki duruma döner.' },
+      ],
+      terminalExample: [],
+    },
+    explanation: {
+      title: 'git cherry-pick Nedir?',
+      paragraphs: [
+        '`git cherry-pick` komutu, başka bir daldaki belirli bir kaydı alıp mevcut dala uygular. Dalın tamamını birleştirmek yerine yalnızca seçilen değişiklikler aktarılır.',
+        'Her cherry-pick yeni bir kayıt kimliği oluşturur. Çakışma oluşursa dosyalar düzeltilip `git add` ve `git cherry-pick --continue` ile devam edilir.',
+      ],
+      tips: [
+        'Acil düzeltmeleri ana dala hızlıca taşımak için idealdir.',
+        '`--no-commit` ile birden fazla kaydı tek kayıtta birleştirebilirsiniz.',
+      ],
+      warnings: [
+        'Aynı kayıt farklı dallara uygulanırsa birleştirmede çakışma çıkabilir.',
+        'Sık kullanım geçmişin takibini zorlaştırır, birleştirme tercih edilmelidir.',
       ],
     },
   },

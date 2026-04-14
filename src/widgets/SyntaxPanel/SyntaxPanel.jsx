@@ -11,6 +11,12 @@ const miniFlows = {
     { type: 'cmd', text: '$ git init' },
     { type: 'out', text: 'Initialized empty Git repository in /proje/.git/' },
   ],
+  'git-config': [
+    { type: 'cmd', text: '$ git config --global user.name "Elif"' },
+    { type: 'cmd', text: '$ git config --global user.email "elif@mail.com"' },
+    { type: 'cmd', text: '$ git config --list' },
+    { type: 'out', text: 'user.name=Elif  user.email=elif@mail.com' },
+  ],
   'git-add': [
     { type: 'cmd', text: '$ ls' },
     { type: 'out', text: 'index.html  style.css  app.js' },
@@ -73,19 +79,32 @@ const miniFlows = {
     { type: 'cmd', text: '$ git checkout -b feature/search' },
     { type: 'out', text: "Switched to a new branch 'feature/search'" },
   ],
+  'git-reset': [
+    { type: 'cmd', text: '$ git reset --soft HEAD~1' },
+    { type: 'out', text: 'HEAD is now at a3f1b2c feat: sayfa yapısı' },
+    { type: 'cmd', text: '$ git status' },
+    { type: 'out', text: 'Changes to be committed: modified app.js' },
+  ],
+  'git-rebase': [
+    { type: 'cmd', text: '$ git rebase main' },
+    { type: 'out', text: 'Applying: feat: arama eklendi' },
+    { type: 'out', text: 'Successfully rebased and updated refs/heads/feature.' },
+  ],
+  'git-cherry-pick': [
+    { type: 'cmd', text: '$ git cherry-pick d7e9c4f' },
+    { type: 'out', text: '[main f1a2b3c] feat: navbar eklendi' },
+    { type: 'out', text: ' 1 file changed, 12 insertions(+)' },
+  ],
 }
 
 /**
- * SyntaxPanel - Mini terminal akışı + kullanım şekilleri.
- * Üst kısım: Açık temalı kısa kullanım senaryosu
- * Alt kısım: Kullanım şekilleri tablosu
+ * SyntaxPanel - Yalnızca örnek kullanım mini akışını gösterir.
  */
 function SyntaxPanel({ commandData }) {
   if (!commandData || !commandData.syntax) {
     return null
   }
 
-  const { syntax } = commandData
   const flow = miniFlows[commandData.id] || []
 
   return (
@@ -96,7 +115,6 @@ function SyntaxPanel({ commandData }) {
       transition={{ duration: 0.4, ease: 'easeOut' }}
       key={commandData.id}
     >
-      {/* Mini Terminal Akışı */}
       <div className={styles.flowSection}>
         <span className={styles.flowLabel}>Örnek Kullanım</span>
         <div className={styles.flowBlock}>
@@ -111,31 +129,6 @@ function SyntaxPanel({ commandData }) {
               transition={{ delay: index * 0.06, duration: 0.25 }}
             >
               {line.text}
-            </motion.div>
-          ))}
-        </div>
-      </div>
-
-      {/* Kullanım Şekilleri */}
-      <div className={styles.usageSection}>
-        <h4 className={styles.usageTitle}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="4 17 10 11 4 5"></polyline>
-            <line x1="12" y1="19" x2="20" y2="19"></line>
-          </svg>
-          Kullanım Şekilleri
-        </h4>
-        <div className={styles.usageList}>
-          {syntax.usage.map((item, index) => (
-            <motion.div
-              key={index}
-              className={styles.usageItem}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 + index * 0.05, duration: 0.3 }}
-            >
-              <code className={styles.usageCommand}>{item.command}</code>
-              <span className={styles.usageDesc}>{item.description}</span>
             </motion.div>
           ))}
         </div>

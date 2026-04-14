@@ -10,6 +10,7 @@ import styles from './CommandSidebar.module.css'
  */
 const COMMAND_LIST = [
   { id: 'git-init', name: 'git init', category: 'Başlatma' },
+  { id: 'git-config', name: 'git config', category: 'Başlatma' },
   { id: 'git-add', name: 'git add', category: 'Temel' },
   { id: 'git-commit', name: 'git commit', category: 'Temel' },
   { id: 'git-status', name: 'git status', category: 'Temel' },
@@ -20,11 +21,14 @@ const COMMAND_LIST = [
   { id: 'git-branch', name: 'git branch', category: 'Dallanma' },
   { id: 'git-merge', name: 'git merge', category: 'Dallanma' },
   { id: 'git-checkout', name: 'git checkout', category: 'Dallanma' },
+  { id: 'git-rebase', name: 'git rebase', category: 'Dallanma' },
+  { id: 'git-cherry-pick', name: 'git cherry-pick', category: 'Dallanma' },
+  { id: 'git-reset', name: 'git reset', category: 'Geri Alma' },
   { id: 'git-diff', name: 'git diff', category: 'Diğer' },
   { id: 'git-stash', name: 'git stash', category: 'Diğer' },
 ]
 
-const CATEGORY_ORDER = ['Başlatma', 'Temel', 'Paylaşım', 'Dallanma', 'Diğer']
+const CATEGORY_ORDER = ['Başlatma', 'Temel', 'Paylaşım', 'Dallanma', 'Geri Alma', 'Diğer']
 
 function CommandSidebar({ onCommandSelect }) {
   const { commandId } = useParams()

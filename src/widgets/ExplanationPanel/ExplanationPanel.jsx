@@ -29,7 +29,7 @@ function ExplanationPanel({ commandData }) {
           </svg>
         </div>
         <h3 className={styles.title}>{explanation.title}</h3>
-        <span className={styles.badge}>{commandData.category}</span>
+
       </div>
 
       {/* Makale İçeriği */}
