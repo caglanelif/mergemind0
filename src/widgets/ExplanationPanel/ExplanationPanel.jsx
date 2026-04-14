@@ -53,7 +53,10 @@ function ExplanationPanel({ commandData }) {
         {explanation.tips && explanation.tips.length > 0 && (
           <div className={styles.tipsSection}>
             <h4 className={styles.sectionTitle}>
-              <span className={styles.tipIcon}>💡</span>
+              <svg className={styles.sectionIcon} width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 18h6"></path><path d="M10 22h4"></path>
+                <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path>
+              </svg>
               İpuçları
             </h4>
             <ul className={styles.tipList}>
@@ -76,8 +79,11 @@ function ExplanationPanel({ commandData }) {
         {explanation.warnings && explanation.warnings.length > 0 && (
           <div className={styles.warningsSection}>
             <h4 className={styles.sectionTitle}>
-              <span className={styles.warningIcon}>⚠️</span>
-              Dikkat Edilmesi Gerekenler
+              <svg className={styles.sectionIcon} width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              Dikkat
             </h4>
             <ul className={styles.warningList}>
               {explanation.warnings.map((warning, index) => (

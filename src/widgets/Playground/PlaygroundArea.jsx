@@ -188,7 +188,7 @@ function PlaygroundArea({ activeCommand }) {
           rightContent: (
             <AnimatePresence mode="popLayout">
               {step === 0 
-                ? <EmptyState key="e-ini" text=".git metadata klasörü bekleniyor." /> 
+                ? <EmptyState key="e-ini" text=".git klasörü bekleniyor." /> 
                 : <MockFileItem key="ini3" layoutId="f-git" name=".git/ (Gizli Klasör)" status="staged" />
               }
             </AnimatePresence>
@@ -199,18 +199,18 @@ function PlaygroundArea({ activeCommand }) {
 
       case 'git-add':
         return {
-          leftTitle: "Çalışma Alanı (Working Dir)", leftVariant: "local",
+          leftTitle: "Çalışma Dizini", leftVariant: "local",
           leftContent: (
             <AnimatePresence mode="popLayout">
               {step === 0 && <MockFileItem key="add1" layoutId="add-auth" name="src/utils/auth.js" status="modified" />}
               <MockFileItem key="add2" layoutId="add-app" name="src/App.jsx" status="untracked" />
             </AnimatePresence>
           ),
-          rightTitle: "Staging Area (Hazırlık)", rightVariant: "staging",
+          rightTitle: "Hazırlık Alanı", rightVariant: "staging",
           rightContent: (
             <AnimatePresence mode="popLayout">
               {step === 0 
-                ? <EmptyState key="add-e" text='"git add" komutu ile dosyaları seçebilirsiniz.' /> 
+                ? <EmptyState key="add-e" text='Dosyaları hazırlık alanına taşıyın.' /> 
                 : <MockFileItem key="add1" layoutId="add-auth" name="src/utils/auth.js" status="staged" />
               }
             </AnimatePresence>
@@ -221,7 +221,7 @@ function PlaygroundArea({ activeCommand }) {
 
       case 'git-commit':
         return {
-          leftTitle: "Staging Area", leftVariant: "staging",
+          leftTitle: "Hazırlık Alanı", leftVariant: "staging",
           leftContent: (
             <AnimatePresence mode="popLayout">
               {step === 0 && (
@@ -230,23 +230,23 @@ function PlaygroundArea({ activeCommand }) {
                   <MockFileItem key="com-f2" layoutId="com-f2" name="src/App.jsx" status="staged" />
                 </>
               )}
-              {step === 1 && <EmptyState key="com-e" text='Dosyalar commite dönüştü.' />}
+              {step === 1 && <EmptyState key="com-e" text='Dosyalar kayıt olarak saklandı.' />}
             </AnimatePresence>
           ),
-          rightTitle: "Yerel Commitler (HEAD)", rightVariant: "local",
+          rightTitle: "Yerel Kayıtlar", rightVariant: "local",
           rightContent: (
             <AnimatePresence mode="popLayout">
               {step === 1 && <MockCommitBadge key="com-b1" layoutId="com-b1" hash="b8x5p1a" msg="added JWT auth" />}
               <MockCommitBadge key="com-b0" layoutId="com-b0" hash="a1b2c3d" msg="Initial setup" />
             </AnimatePresence>
           ),
-          actionText: step === 0 ? "Tarihe Kaydet (Commit)" : "Geri Al",
+          actionText: step === 0 ? "Kaydet" : "Geri Al",
           arrowDir: "➔"
         };
 
       case 'git-push':
         return {
-          leftTitle: "Yerel Depo (Local)", leftVariant: "local",
+          leftTitle: "Yerel Depo", leftVariant: "local",
           leftContent: (
             <AnimatePresence mode="popLayout">
                {/* push: yereldeki durur, uzağa "kopya" gider. Ama framer layoutId aynı olursa uçarak gider. O yüzden sağ ile solun id'leri farklı yapılır ki uçmasın veya clone animasyonu olsun. 
@@ -260,21 +260,21 @@ function PlaygroundArea({ activeCommand }) {
             <AnimatePresence mode="popLayout">
               {step === 1 && <MockCommitBadge key="psh-1R" layoutId="psh-1-R" hash="7f8a9bc" msg="fix auth bugs" />}
               <MockCommitBadge key="psh-2R" layoutId="psh-2-R" hash="b8x5p1a" msg="added JWT auth" />
-              {step === 0 && <EmptyState key="psh-e" text="Uzaktaki repo henüz 1 commit geride." />}
+              {step === 0 && <EmptyState key="psh-e" text="Uzak depo henüz 1 kayıt geride." />}
             </AnimatePresence>
           ),
-          actionText: step === 0 ? "GitHub'a Gönder (Push)" : "Geri Al",
+          actionText: step === 0 ? "Gönder" : "Geri Al",
           arrowDir: "➔"
         };
 
       case 'git-pull':
         return {
-          leftTitle: "Yerel Depo (Local)", leftVariant: "local",
+          leftTitle: "Yerel Depo", leftVariant: "local",
           leftContent: (
              <AnimatePresence mode="popLayout">
               {step === 1 && <MockCommitBadge key="pll-1L" layoutId="pll-1-L" hash="9d3f1a2" msg="navbar styling applied" />}
               <MockCommitBadge key="pll-2L" layoutId="pll-2-L" hash="7f8a9bc" msg="fix auth bugs" />
-              {step === 0 && <EmptyState key="pll-e" text="Sunucuda yeni versiyon var." />}
+              {step === 0 && <EmptyState key="pll-e" text="Uzak depoda yeni kayıtlar var." />}
             </AnimatePresence>
           ),
           rightTitle: "GitHub (Remote)", rightVariant: "remote",
@@ -285,13 +285,13 @@ function PlaygroundArea({ activeCommand }) {
               <MockCommitBadge key="pll-2R" layoutId="pll-2-R" hash="7f8a9bc" msg="fix auth bugs" />
             </AnimatePresence>
           ),
-          actionText: step === 0 ? "Güncellemeleri Çek" : "Geri Dön",
+          actionText: step === 0 ? "Çek" : "Geri Dön",
           arrowDir: "⬅"
         };
         
       case 'git-clone':
         return {
-          leftTitle: "Bilgisayarınız", leftVariant: "local",
+          leftTitle: "Yerel Dizin", leftVariant: "local",
           leftContent: (
             <AnimatePresence mode="popLayout">
               {step === 0 ? <EmptyState key="cln-e" text="Proje klasörü boş." /> : (
@@ -302,14 +302,14 @@ function PlaygroundArea({ activeCommand }) {
               )}
             </AnimatePresence>
           ),
-          rightTitle: "GitHub Reposu", rightVariant: "remote",
+          rightTitle: "Uzak Depo", rightVariant: "remote",
           rightContent: (
             <AnimatePresence mode="popLayout">
               <MockFileItem key="cr-f1" layoutId="cr-f1-R" name="src/" status={null} />
               <MockFileItem key="cr-f2" layoutId="cr-f2-R" name="package.json" status={null} />
             </AnimatePresence>
           ),
-          actionText: step === 0 ? "Repoyu İndir" : "Projeyi Sil",
+          actionText: step === 0 ? "İndir" : "Sil",
           arrowDir: "⬅"
         };
         
@@ -322,7 +322,7 @@ function PlaygroundArea({ activeCommand }) {
               {step === 1 && <MockBranchLine key="br2" layoutId="br-feat-L" name="feature/payment" isActive={true} />}
             </AnimatePresence>
           ),
-          rightTitle: "Kayıtlı Dallar (Branches)", rightVariant: "local",
+          rightTitle: "Kayıtlı Dallar", rightVariant: "local",
           rightContent: (
              <AnimatePresence mode="popLayout">
               <MockBranchLine key="br1r" layoutId="br-main-R" name="main" isActive={false} />
@@ -330,7 +330,7 @@ function PlaygroundArea({ activeCommand }) {
               {step === 0 && <EmptyState key="br-e" text="Mevcut tek dal: main" />}
             </AnimatePresence>
           ),
-          actionText: step === 0 ? "Yeni Dal Aç" : "Geri Dön",
+          actionText: step === 0 ? "Dal Oluştur" : "Geri Dön",
           arrowDir: <GitBranchIcon />
         };
 
@@ -349,13 +349,13 @@ function PlaygroundArea({ activeCommand }) {
               <MockCommitBadge key="mr-2" layoutId="mr-2" hash="7f8a9bc" msg="fix auth bugs" />
             </AnimatePresence>
           ),
-          actionText: step === 0 ? "Main'e Birleştir" : "Geri Al",
+          actionText: step === 0 ? "Birleştir" : "Geri Al",
           arrowDir: "➔"
         };
 
       case 'git-status':
         return {
-          leftTitle: "Çalışma Alanı", leftVariant: "local",
+          leftTitle: "Çalışma Dizini", leftVariant: "local",
           leftContent: (
             <>
               <MockFileItem key="st-1" layoutId="st-add-1" name="src/components/Header.jsx" status="modified" />
@@ -373,13 +373,13 @@ function PlaygroundArea({ activeCommand }) {
                {text: "  assets/logo.svg", color: "#F48771"}
              ]} />
           ),
-          actionText: step === 0 ? "Durumu Sorgula" : "Sıfırla",
+          actionText: step === 0 ? "Sorgula" : "Sıfırla",
           arrowDir: "➔"
         };
 
       case 'git-log':
         return {
-          leftTitle: "Depo Geçmişi", leftVariant: "local",
+          leftTitle: "Kayıt Geçmişi", leftVariant: "local",
           leftContent: (
             <>
               <MockCommitBadge key="lg-1" layoutId="lg-1" hash="c9b8a7f" msg="footer links updated" />
@@ -398,7 +398,7 @@ function PlaygroundArea({ activeCommand }) {
                {text: "    added JWT auth"}
              ]} />
           ),
-          actionText: step === 0 ? "Geçmişi Getir" : "Sıfırla",
+          actionText: step === 0 ? "Görüntüle" : "Sıfırla",
           arrowDir: "➔"
         };
 
@@ -419,13 +419,13 @@ function PlaygroundArea({ activeCommand }) {
                {text: "+ }", color: "#7EE787"}
              ]} />
           ),
-          actionText: step === 0 ? "Farkları Gör" : "Sıfırla",
+          actionText: step === 0 ? "Karşılaştır" : "Sıfırla",
           arrowDir: "➔"
         };
 
       case 'git-stash':
         return {
-          leftTitle: "Çalışma Alanı", leftVariant: "local",
+          leftTitle: "Çalışma Dizini", leftVariant: "local",
           leftContent: (
             <AnimatePresence mode="popLayout">
               {step === 0 && <MockFileItem key="sh-1" layoutId="sh-1" name="src/config/db.js" status="modified" />}
@@ -435,10 +435,10 @@ function PlaygroundArea({ activeCommand }) {
           rightTitle: "Stash Kutusu", rightVariant: "stash",
           rightContent: (
             <AnimatePresence mode="popLayout">
-              {step === 0 ? <EmptyState key="sh-e" text="Şu an kutu boş." /> : <MockFileItem key="sh-1" layoutId="sh-1" name="src/config/db.js" status="modified" />}
+              {step === 0 ? <EmptyState key="sh-e" text="Saklama alanı boş." /> : <MockFileItem key="sh-1" layoutId="sh-1" name="src/config/db.js" status="modified" />}
             </AnimatePresence>
           ),
-          actionText: step === 0 ? "Değişiklikleri Sakla" : "Geri Çıkar",
+          actionText: step === 0 ? "Sakla" : "Geri Yükle",
           arrowDir: "➔"
         };
 
@@ -450,14 +450,14 @@ function PlaygroundArea({ activeCommand }) {
                {step === 0 ? <MockFileItem key="ck-1" layoutId="ck-1" name="src/components/List.jsx" status={null} /> : <MockFileItem key="ck-2" layoutId="ck-2" name="src/components/Search.jsx" status={null} /> }
              </AnimatePresence>
           ),
-          rightTitle: "Aktif Dal (HEAD)", rightVariant: "local",
+          rightTitle: "Aktif Dal", rightVariant: "local",
           rightContent: (
              <AnimatePresence mode="popLayout">
               <MockBranchLine key="ck-b1" layoutId="ck-b1" name="main" isActive={step === 0} />
               <MockBranchLine key="ck-b2" layoutId="ck-b2" name="feature/search" isActive={step === 1} />
             </AnimatePresence>
           ),
-          actionText: step === 0 ? "Dala Geçiş Yap" : "Geri Dön",
+          actionText: step === 0 ? "Geçiş Yap" : "Geri Dön",
           arrowDir: "➔"
         };
 

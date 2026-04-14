@@ -11,7 +11,7 @@ function Footer() {
           &copy; {new Date().getFullYear()} mergeMind
         </p>
         <p className={styles.tagline}>
-          Git ogrenme platformu
+          Git öğrenme platformu
         </p>
       </div>
     </footer>

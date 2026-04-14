@@ -9,22 +9,22 @@ import styles from './CommandSidebar.module.css'
  * features/index.js kurulmadan once sabit liste kullaniliyor.
  */
 const COMMAND_LIST = [
-  { id: 'git-init', name: 'git init', category: 'Baslatma' },
+  { id: 'git-init', name: 'git init', category: 'Başlatma' },
   { id: 'git-add', name: 'git add', category: 'Temel' },
   { id: 'git-commit', name: 'git commit', category: 'Temel' },
   { id: 'git-status', name: 'git status', category: 'Temel' },
   { id: 'git-log', name: 'git log', category: 'Temel' },
-  { id: 'git-push', name: 'git push', category: 'Paylasim' },
-  { id: 'git-pull', name: 'git pull', category: 'Paylasim' },
-  { id: 'git-clone', name: 'git clone', category: 'Paylasim' },
+  { id: 'git-push', name: 'git push', category: 'Paylaşım' },
+  { id: 'git-pull', name: 'git pull', category: 'Paylaşım' },
+  { id: 'git-clone', name: 'git clone', category: 'Paylaşım' },
   { id: 'git-branch', name: 'git branch', category: 'Dallanma' },
   { id: 'git-merge', name: 'git merge', category: 'Dallanma' },
   { id: 'git-checkout', name: 'git checkout', category: 'Dallanma' },
-  { id: 'git-diff', name: 'git diff', category: 'Diger' },
-  { id: 'git-stash', name: 'git stash', category: 'Diger' },
+  { id: 'git-diff', name: 'git diff', category: 'Diğer' },
+  { id: 'git-stash', name: 'git stash', category: 'Diğer' },
 ]
 
-const CATEGORY_ORDER = ['Baslatma', 'Temel', 'Paylasim', 'Dallanma', 'Diger']
+const CATEGORY_ORDER = ['Başlatma', 'Temel', 'Paylaşım', 'Dallanma', 'Diğer']
 
 function CommandSidebar({ onCommandSelect }) {
   const { commandId } = useParams()
@@ -90,7 +90,7 @@ function CommandSidebar({ onCommandSelect }) {
         })}
 
         {filteredCommands.length === 0 && (
-          <p className={styles.noResults}>Sonuc bulunamadi</p>
+          <p className={styles.noResults}>Sonuç bulunamadı</p>
         )}
       </div>
     </div>

@@ -16,10 +16,10 @@ function HomePage() {
         />
         <h1 className={styles.title}>mergeMind</h1>
         <p className={styles.subtitle}>
-          Git komutlarini gorsel animasyonlarla ogren
+          Git komutlarını görsel animasyonlarla öğren
         </p>
         <Link to="/learn/git-init" className={styles.cta}>
-          Ogrenmeye Basla
+          Öğrenmeye Başla
         </Link>
       </section>
     </div>
